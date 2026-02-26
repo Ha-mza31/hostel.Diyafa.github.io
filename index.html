@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Diyafa Hotel | مرقد الضيافة وهران</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold: #c5a059;
+            --dark-bg: #050a15; 
+            --card-bg: #0d1425;
+            --text: #e0e0e0;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* الأساسيات */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background-color: var(--dark-bg); 
+            color: var(--text); 
+            font-family: 'Cairo', sans-serif; 
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+        /* حماية الصور ومنع النسخ */
+        img { user-select: none; -webkit-user-drag: none; }
+
+        /* شريط التنبيه العلوي */
+        .promo-bar {
+            background: var(--gold);
+            color: black;
+            text-align: center;
+            padding: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1001;
+        }
+
+        /* القائمة العلوية */
+        nav {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(5, 10, 21, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo { font-size: 1.8rem; font-weight: 900; color: white; text-decoration: none; }
+        .logo span { color: var(--gold); }
+        .nav-links { display: flex; list-style: none; gap: 20px; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+
+        .btn-lang {
+            background: transparent; color: var(--gold); border: 1px solid var(--gold);
+            padding: 5px 12px; cursor: pointer; border-radius: 5px; font-weight: bold; transition: 0.3s;
+        }
+        .btn-lang:hover { background: var(--gold); color: black; }
+
+        /* الواجهة الرئيسية */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('hostel.jpg') center/cover;
+            display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 20px;
+        }
+        .hero h1 { font-size: 3.5rem; font-family: 'Playfair Display', serif; margin-bottom: 20px; }
+        .hero h1 span { color: var(--gold); }
+
+        .btn-main {
+            background: var(--gold); color: black; padding: 15px 35px;
+            text-decoration: none; border-radius: 50px; font-weight: bold;
+            display: inline-block; transition: var(--transition); border: none; cursor: pointer;
+        }
+        .btn-main:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(197, 160, 89, 0.4); }
+
+        /* الأقسام العامّة */
+        section { padding: 80px 10%; }
+        .section-title { text-align: center; font-size: 2.5rem; color: var(--gold); margin-bottom: 50px; position: relative; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 3px; background: var(--gold); margin: 15px auto; }
+
+        /* بطاقات الغرف */
+        .rooms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .room-card { 
+            background: var(--card-bg); border-radius: 20px; overflow: hidden; 
+            border: 1px solid rgba(197, 160, 89, 0.1); transition: 0.4s; 
+        }
+        .room-card:hover { transform: translateY(-10px); border-color: var(--gold); }
+        .room-img { width: 100%; height: 250px; object-fit: cover; }
+        .room-info { padding: 25px; }
+        .room-price { margin-top: 15px; padding-top: 15px; border-top: 1px dashed #333; }
+
+        /* الإحصائيات */
+        .stats { 
+            display: flex; justify-content: space-around; flex-wrap: wrap; 
+            background: rgba(255, 255, 255, 0.03); padding: 50px; border-radius: 30px; margin: 50px 0; 
+        }
+        .stat-item { text-align: center; }
+        .stat-item h2 { font-size: 3rem; color: var(--gold); }
+
+        /* الخدمات */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 30px; text-align: center; }
+        .s-item i { font-size: 2.5rem; color: var(--gold); margin-bottom: 15px; }
+
+        /* معرض الصور */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+        .g-item { border-radius: 15px; overflow: hidden; height: 250px; border: 1px solid rgba(197, 160, 89, 0.2); }
+        .g-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; cursor: zoom-in; }
+        .g-item img:hover { transform: scale(1.1); }
+
+        /* التواصل */
+        .contact-box { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; background: var(--card-bg); padding: 40px; border-radius: 25px; }
+        .map-wrapper { border-radius: 15px; overflow: hidden; height: 350px; border: 1px solid var(--gold); }
+
+        footer { background: #02050a; padding: 40px; text-align: center; border-top: 1px solid #111; font-size: 0.9rem; }
+        .wa-float { position: fixed; bottom: 30px; right: 30px; background: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; z-index: 2000; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .contact-box { grid-template-columns: 1fr; }
+            section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="promo-bar" data-key="promo">تخفيضات الربيع! خصم 20% عند الحجز لأكثر من 3 ليالي</div>
+
+    <nav>
+        <a href="#" class="logo">AL <span>DIYAFA</span></a>
+        <ul class="nav-links">
+            <li><a href="#home" data-key="nav_home">الرئيسية</a></li>
+            <li><a href="#rooms" data-key="nav_rooms">الغرف</a></li>
+            <li><a href="#services" data-key="nav_services">خدماتنا</a></li>
+            <li><a href="#gallery" data-key="nav_gallery">المعرض</a></li>
+            <li><a href="#contact" data-key="nav_contact">اتصل بنا</a></li>
+        </ul>
+        <div class="lang-ctrl">
+            <button class="btn-lang" onclick="changeLanguage('ar')">AR</button>
+            <button class="btn-lang" onclick="changeLanguage('fr')">FR</button>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1 data-key="hero_h1">حيث تلتقي <span>الأصالة</span> بفخامة الضيافة</h1>
+            <p data-key="hero_p">تجربة إقامة مريحة وآمنة في قلب مدينة الباهية وهران.</p><br>
+            <a href="#contact" class="btn-main" data-key="btn_book">احجز غرفتك الآن</a>
+        </div>
+    </header>
+
+    <section id="about">
+        <h2 class="section-title" data-key="about_title">قصتنا وأصالتنا</h2>
+        <p style="text-align: center; max-width: 800px; margin: auto; line-height: 2;" data-key="about_text"></p>
+    </section>
+
+    <section id="rooms">
+        <h2 class="section-title" data-key="nav_rooms">أجنحتنا وغرفنا</h2>
+        <div class="rooms-grid">
+            <div class="room-card">
+                <img src="roomroyl.jpg" class="room-img" alt="Suite">
+                <div class="room-info">
+                    <h3 data-key="room1_title">الطابق العلوي</h3>
+                    <ul style="list-style: none; color: #bbb; font-size: 0.9rem; margin-bottom: 15px;">
+                        <li data-key="feat1"><i class="fas fa-check"></i> إطلالة بانورامية</li>
+                        <li data-key="feat2"><i class="fas fa-check"></i> خدمة غرف 24 ساعة</li>
+                    </ul>
+                    <div class="room-price">
+                        <span data-key="price_tag">السعر يبدأ من:</span> 
+                        <strong style="color:var(--gold); font-size: 1.4rem;">5000</strong> <span data-key="currency">دج</span>
+                    </div>
+                </div>
+            </div>
+            <div class="room-card">
+                <img src="room01.jpg" class="room-img" alt="Room">
+                <div class="room-info">
+                    <h3 data-key="room2_title">الغرفة الكلاسيكية</h3>
+                    <ul style="list-style: none; color: #bbb; font-size: 0.9rem; margin-bottom: 15px;">
+                        <li data-key="feat3"><i class="fas fa-check"></i> سرير وفردي مزدوج مريح</li>
+                        <li data-key="feat4"><i class="fas fa-check"></i> واي فاي فائق السرعة</li>
+                    </ul>
+                    <div class="room-price">
+                        <span data-key="price_tag">السعر يبدأ من:</span> 
+                        <strong style="color:var(--gold); font-size: 1.4rem;">4000</strong> <span data-key="currency">دج</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" style="background: rgba(255,255,255,0.02);">
+        <h2 class="section-title" data-key="nav_services">خدماتنا</h2>
+        <div class="services-grid">
+            <div class="s-item"><i class="fas fa-wifi"></i><p data-key="service_wifi">واي فاي سريع</p></div>
+            <div class="s-item"><i class="fas fa-parking"></i><p data-key="service_park">موقف سيارات</p></div>
+            <div class="s-item"><i class="fas fa-coffee"></i><p data-key="service_breakfast">فطور صباح</p></div>
+            <div class="s-item"><i class="fas fa-concierge-bell"></i><p data-key="service_reception">استقبال 24/7</p></div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 class="section-title" data-key="nav_gallery">معرض الصور</h2>
+        <div class="gallery-grid">
+            <div class="g-item"><img src="réseption.jpg" alt="1"></div>
+            <div class="g-item"><img src="room02.jpg" alt="2"></div>
+            <div class="g-item"><img src="room09.jpg" alt="3"></div>
+            <div class="g-item"><img src="room08.jpg" alt="3"></div>
+            <div class="g-item"><img src="room03.jpg" alt="4"></div>
+            <div class="g-item"><img src="room04.jpg" alt="5"></div>
+            <div class="g-item"><img src="room07.jpg" alt="6"></div>
+            <div class="g-item"><img src="room06.jpg" alt="7"></div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-item"><h2 class="counter" data-target="2500">0</h2><p data-key="stat_clients">نزيل سعيد</p></div>
+        <div class="stat-item"><h2 class="counter" data-target="50">0</h2><p data-key="stat_rooms">غرفة </p></div>
+        <div class="stat-item"><h2 class="counter" data-target="00">0</h2><p data-key="stat_years">سنة تميز</p></div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title" data-key="nav_contact">تواصل معنا</h2>
+        <div class="contact-box">
+            <div class="contact-info">
+                <h3 data-key="contact_h3">معلومات التواصل</h3><br>
+                <p><i class="fas fa-map-marker-alt" style="color:var(--gold)"></i> وهران، الجزائر</p><br>
+                <p><i class="fas fa-phone" style="color:var(--gold)"></i> +213 558 84 40 36</p><br>
+                <p><i class="fas fa-envelope" style="color:var(--gold)"></i> contact@aldiyafa.com</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="map-wrapper">
+                <div style="max-width: 600px; margin: 0 auto; padding: 10px;"><iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d512.9640570353896!2d-0.6493406185591207!3d35.703136931166796!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sfr!2sdz!4v1772074038074!5m2!1sfr!2sdz" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>" referrerpolicy="no-referrer-when-downgrade"></iframe>"
+    </iframe>
+</div>
+            </div>
+        </div>
+    </section>
+<section id="location" style="padding: 50px 20px; background: #f9f9f9;">
+    <h2 style="text-align: center; margin-bottom: 30px;">موقعنا في وهران</h2>
+    <div class="map-photos" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+            <img src="view1.jpg" alt="منظر من الفندق" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px;">
+            <img src="view2.jpg" alt="مدخل الفندق" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px;">
+            <img src="view3.jpg" alt="محيط الفندق" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px;">
+        </div>
+    </div>
+</section>
+    <footer>
+        <p>© 2026 Al Diyafa Hostel Oran. Tous droits réservés.</p>
+    </footer>
+
+    <a href="https://wa.me/213558844036" class="wa-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        const translations = {
+            ar: {
+                promo: "تخفيضات الربيع! خصم 20% عند الحجز لأكثر من 3 ليالي",
+                nav_home: "الرئيسية", nav_rooms: "الغرف", nav_gallery: "المعرض", nav_contact: "اتصل بنا", nav_services: "خدماتنا",
+                hero_h1: "حيث تلتقي الأصالة بفخامة الضيافة", hero_p: "تجربة إقامة مريحة وآمنة في قلب مدينة الباهية وهران.",
+                btn_book: "احجز الآن", about_title: "قصتنا وأصالتنا",
+                about_text: "بدأت رحلة مرقد الضيافة في قلب وهران لتكون جسراً بين عراقة الاستقبال الجزائري وتطور الفندقة الحديثة. نحن نؤمن أن كل زائر هو ضيف عزيز يستحق تجربة هادئة وآمنة تليق بمقام عائلته.",
+                room1_title: "الطابق العلوي", room2_title: "الغرفة الكلاسيكية",
+                feat1: "إطلالة بانورامية", feat2: "خدمة غرف 24 ساعة", feat3: "سرير مزدوج وفردي مريح", feat4: "واي فاي سريع",
+                service_wifi: "واي فاي سريع", service_park: "موقف سيارات آمن", service_breakfast: "فطور صباح تقليدي", service_reception: "استقبال 24/7",
+                price_tag: "السعر يبدأ من:", currency: "دج / ليلة",
+                stat_clients: "نزيل سعيد", stat_rooms: "غرفة فاخرة", stat_years: "سنة تميز",
+                contact_h3: "معلومات التواصل"
+            },
+            fr: {
+                promo: "Promos de Printemps! -20% pour plus de 3 nuits",
+                nav_home: "Accueil", nav_rooms: "Chambres", nav_gallery: "Galerie", nav_contact: "Contact", nav_services: "Services",
+                hero_h1: "L'authenticité rencontre le luxe", hero_p: "Une expérience de séjour confortable et sécurisée au cœur d'Oran El Bahia.",
+                btn_book: "Réserver", about_title: "Notre Histoire",
+                about_text: "L'aventure Al Diyafa a commencé au cœur d'Oran pour devenir un pont entre l'hospitalité algérienne ancestrale et l'hôtellerie moderne. Nous croyons que chaque visiteur est un invité de marque.",
+                room1_title: "Étage Supérieur", room2_title: "Chambre Classique",
+                feat1: "Vue Panoramique", feat2: "Service 24h/24", feat3: "Lit Double Confort", feat4: "Wi-Fi Haut Débit",
+                service_wifi: "Wi-Fi Gratuit", service_park: "Parking Sécurisé", service_breakfast: "Petit Déjeuner", service_reception: "Réception 24/7",
+                price_tag: "Prix à partir de:", currency: "DZD / Nuit",
+                stat_clients: "Clients Heureux", stat_rooms: "Chambres", stat_years: "Ans d'Excellence",
+                contact_h3: "Contactez-nous"
+            }
+        };
+
+        function changeLanguage(lang) {
+            document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[lang][key]) {
+                    el.innerText = translations[lang][key];
+                }
+            });
+            localStorage.setItem('hotel_lang', lang);
+        }
+
+        const animateCounters = () => {
+            document.querySelectorAll('.counter').forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                let count = 0;
+                const update = () => {
+                    const inc = target / 50;
+                    if (count < target) {
+                        count += Math.ceil(inc);
+                        counter.innerText = count + "+";
+                        setTimeout(update, 30);
+                    } else { counter.innerText = target + "+"; }
+                };
+                update();
+            });
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                animateCounters();
+                observer.disconnect();
+            }
+        }, { threshold: 0.5 });
+        
+        if(document.querySelector('.stats')) {
+            observer.observe(document.querySelector('.stats'));
+        }
+
+        window.onload = () => {
+            const savedLang = localStorage.getItem('hotel_lang') || 'ar';
+            changeLanguage(savedLang);
+        };
+    </script>
+</body>
+</html>
